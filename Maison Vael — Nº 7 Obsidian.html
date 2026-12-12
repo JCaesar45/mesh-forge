@@ -1,143 +1,846 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Maison Vael — Nº 7 Obsidian</title>
-<meta name="claude:search" content="Landing page for Maison Vael, a fictional luxury fragrance house, presenting the limited Nº 7 Obsidian collection with an animated aurora hero, a three-tier collection, a countdown and a reservation form. Dark, gold-accented editorial design. Similar to a perfume brand launch page.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#f6f2ea;--bg2:#ece6d8;--ink:#17140f;--mute:#6b6457;--gold:#9a7424;--line:rgba(23,20,15,.14);--card:rgba(255,255,255,.6);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0a08;--bg2:#14110c;--ink:#f3ece0;--mute:#a79d8a;--gold:#d7b25c;--line:rgba(243,236,224,.14);--card:rgba(255,255,255,.04);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0a08;--bg2:#14110c;--ink:#f3ece0;--mute:#a79d8a;--gold:#d7b25c;--line:rgba(243,236,224,.14);--card:rgba(255,255,255,.04);color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
-a{color:inherit}
-.wrap{width:min(1120px,100% - 40px);margin:auto}
-header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:Georgia,serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;text-decoration:none}
-nav{display:flex;gap:26px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-nav a{text-decoration:none;color:var(--mute);transition:color .2s}nav a:hover{color:var(--gold)}
-button,.btn{font:inherit;cursor:pointer}
-.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px}
-.btn{display:inline-block;padding:15px 32px;border-radius:99px;border:1px solid var(--gold);background:var(--gold);color:#17140f;text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px var(--gold)}
-.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;isolation:isolate;padding:120px 0 80px}
-#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.38em;text-transform:uppercase;margin-bottom:22px}
-.hero h1{font-size:clamp(46px,9vw,118px)}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero p{max-width:540px;margin:26px auto 38px;color:var(--mute)}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.count{display:flex;gap:clamp(14px,4vw,40px);justify-content:center;margin-top:56px}
-.count div{min-width:64px}.count b{display:block;font:400 clamp(28px,5vw,46px)/1 Georgia,serif}
-.count span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-section{padding:120px 0}
-.kicker{color:var(--gold);font-size:12px;letter-spacing:.34em;text-transform:uppercase}
-h2{font-size:clamp(34px,5vw,60px);margin:14px 0 18px}
-.lede{color:var(--mute);max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:56px}
-.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:34px 30px;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s}
-.card:hover{border-color:var(--gold)}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover::after{opacity:1}
-.card h3{font-size:28px;margin:18px 0 8px}.card p{color:var(--mute);margin:0 0 22px;font-size:15px}
-.price{font-family:Georgia,serif;font-size:34px}.price small{font:12px system-ui;color:var(--mute);letter-spacing:.14em}
-.flask{height:150px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 55%,transparent),transparent 70%),var(--bg2);display:grid;place-items:center;font-family:Georgia,serif;font-size:64px;color:var(--gold)}
-.alt-bg{background:var(--bg2)}
-.steps{counter-reset:s;display:grid;gap:0;margin-top:48px;border-top:1px solid var(--line)}
-.steps div{counter-increment:s;display:grid;grid-template-columns:70px 1fr;gap:12px;padding:28px 0;border-bottom:1px solid var(--line)}
-.steps div::before{content:"0" counter(s);font-family:Georgia,serif;color:var(--gold);font-size:26px}
-.steps h3{font-size:24px;margin-bottom:6px}.steps p{margin:0;color:var(--mute)}
-form{display:grid;gap:14px;max-width:520px;margin-top:34px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}nav a{display:none}}
-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:grid;gap:8px}
-input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;width:100%}
-input[aria-invalid="true"]{border-color:#c0504d}
-.hp{position:absolute;left:-9999px}
-#msg{min-height:26px;font-size:14px}.ok{color:var(--gold)}.bad{color:#c0504d}
-footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap"><a class="logo" href="#top">Maison Vael</a>
-<nav><a href="#collection">Collection</a><a href="#craft">Craft</a><a href="#reserve">Reserve</a><button class="ghost" id="theme" aria-label="Toggle colour theme">◐</button></nav></div></header>
-<main id="top">
-<div class="hero"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap">
-<div class="eyebrow">Limited edition · 1,200 flacons</div>
-<h1>Nº 7<br><em>Obsidian</em></h1>
-<p>Smoked vetiver, black fig and a whisper of aged oud, distilled in Grasse and sealed under volcanic glass. One release. Never repeated.</p>
-<div class="cta"><a class="btn" href="#reserve">Reserve yours</a><a class="btn alt" href="#collection">Explore the trio</a></div>
-<div class="count" role="timer" aria-label="Time until the reservation window closes"><div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div><div><b id="m">00</b><span>Min</span></div><div><b id="s">00</b><span>Sec</span></div></div>
-</div></div>
+  <head>
+    <meta charset="utf-8" />
+    <title>Maison Vael — Nº 7 Obsidian</title>
+    <meta
+      name="claude:search"
+      content="Landing page for Maison Vael, a fictional luxury fragrance house, presenting the limited Nº 7 Obsidian collection with an animated aurora hero, a three-tier collection, a countdown and a reservation form. Dark, gold-accented editorial design. Similar to a perfume brand launch page."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        --bg: #f6f2ea;
+        --bg2: #ece6d8;
+        --ink: #17140f;
+        --mute: #6b6457;
+        --gold: #9a7424;
+        --line: rgba(23, 20, 15, 0.14);
+        --card: rgba(255, 255, 255, 0.6);
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0b0a08;
+          --bg2: #14110c;
+          --ink: #f3ece0;
+          --mute: #a79d8a;
+          --gold: #d7b25c;
+          --line: rgba(243, 236, 224, 0.14);
+          --card: rgba(255, 255, 255, 0.04);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b0a08;
+        --bg2: #14110c;
+        --ink: #f3ece0;
+        --mute: #a79d8a;
+        --gold: #d7b25c;
+        --line: rgba(243, 236, 224, 0.14);
+        --card: rgba(255, 255, 255, 0.04);
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.08;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1120px, 100% - 40px);
+        margin: auto;
+      }
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding-top: env(safe-area-inset-top, 0px);
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 70%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font-family: Georgia, serif;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--mute);
+        transition: color 0.2s;
+      }
+      nav a:hover {
+        color: var(--gold);
+      }
+      button,
+      .btn {
+        font: inherit;
+        cursor: pointer;
+      }
+      .ghost {
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 99px;
+        width: 36px;
+        height: 36px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 15px 32px;
+        border-radius: 99px;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: #17140f;
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px -12px var(--gold);
+      }
+      .btn.alt {
+        background: none;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        isolation: isolate;
+        padding: 120px 0 80px;
+      }
+      #fx {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .eyebrow {
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        font-size: clamp(46px, 9vw, 118px);
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hero p {
+        max-width: 540px;
+        margin: 26px auto 38px;
+        color: var(--mute);
+      }
+      .cta {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .count {
+        display: flex;
+        gap: clamp(14px, 4vw, 40px);
+        justify-content: center;
+        margin-top: 56px;
+      }
+      .count div {
+        min-width: 64px;
+      }
+      .count b {
+        display: block;
+        font:
+          400 clamp(28px, 5vw, 46px)/1 Georgia,
+          serif;
+      }
+      .count span {
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      section {
+        padding: 120px 0;
+      }
+      .kicker {
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 60px);
+        margin: 14px 0 18px;
+      }
+      .lede {
+        color: var(--mute);
+        max-width: 560px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+        margin-top: 56px;
+      }
+      .card {
+        position: relative;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 22px;
+        padding: 34px 30px;
+        transform-style: preserve-3d;
+        transition:
+          transform 0.15s ease-out,
+          border-color 0.3s;
+      }
+      .card:hover {
+        border-color: var(--gold);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 0%),
+          color-mix(in srgb, var(--gold) 22%, transparent),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .card:hover::after {
+        opacity: 1;
+      }
+      .card h3 {
+        font-size: 28px;
+        margin: 18px 0 8px;
+      }
+      .card p {
+        color: var(--mute);
+        margin: 0 0 22px;
+        font-size: 15px;
+      }
+      .price {
+        font-family: Georgia, serif;
+        font-size: 34px;
+      }
+      .price small {
+        font: 12px system-ui;
+        color: var(--mute);
+        letter-spacing: 0.14em;
+      }
+      .flask {
+        height: 150px;
+        border-radius: 14px;
+        background:
+          linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--gold) 55%, transparent),
+            transparent 70%
+          ),
+          var(--bg2);
+        display: grid;
+        place-items: center;
+        font-family: Georgia, serif;
+        font-size: 64px;
+        color: var(--gold);
+      }
+      .alt-bg {
+        background: var(--bg2);
+      }
+      .steps {
+        counter-reset: s;
+        display: grid;
+        gap: 0;
+        margin-top: 48px;
+        border-top: 1px solid var(--line);
+      }
+      .steps div {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        gap: 12px;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .steps div::before {
+        content: "0" counter(s);
+        font-family: Georgia, serif;
+        color: var(--gold);
+        font-size: 26px;
+      }
+      .steps h3 {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+      .steps p {
+        margin: 0;
+        color: var(--mute);
+      }
+      form {
+        display: grid;
+        gap: 14px;
+        max-width: 520px;
+        margin-top: 34px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 560px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+        nav a {
+          display: none;
+        }
+      }
+      label {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--mute);
+        display: grid;
+        gap: 8px;
+      }
+      input,
+      select {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        width: 100%;
+      }
+      input[aria-invalid="true"] {
+        border-color: #c0504d;
+      }
+      .hp {
+        position: absolute;
+        left: -9999px;
+      }
+      #msg {
+        min-height: 26px;
+        font-size: 14px;
+      }
+      .ok {
+        color: var(--gold);
+      }
+      .bad {
+        color: #c0504d;
+      }
+      footer {
+        padding: 48px 0 64px;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 13px;
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.9s,
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top">Maison Vael</a>
+        <nav>
+          <a href="#collection">Collection</a>
+          <a href="#craft">Craft</a>
+          <a href="#reserve">Reserve</a>
+          <button class="ghost" id="theme" aria-label="Toggle colour theme">
+            ◐
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="eyebrow">Limited edition · 1,200 flacons</div>
+          <h1>
+            Nº 7
+            <br />
+            <em>Obsidian</em>
+          </h1>
+          <p>
+            Smoked vetiver, black fig and a whisper of aged oud, distilled in
+            Grasse and sealed under volcanic glass. One release. Never repeated.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#reserve">Reserve yours</a>
+            <a class="btn alt" href="#collection">Explore the trio</a>
+          </div>
+          <div
+            class="count"
+            role="timer"
+            aria-label="Time until the reservation window closes"
+          >
+            <div>
+              <b id="d">00</b>
+              <span>Days</span>
+            </div>
+            <div>
+              <b id="h">00</b>
+              <span>Hours</span>
+            </div>
+            <div>
+              <b id="m">00</b>
+              <span>Min</span>
+            </div>
+            <div>
+              <b id="s">00</b>
+              <span>Sec</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<section id="collection"><div class="wrap">
-<div class="kicker reveal">The collection</div><h2 class="reveal">Three expressions, one midnight.</h2>
-<p class="lede reveal">Each concentration is built on the same accord, tuned for a different hour of the night.</p>
-<div class="grid" id="cards"></div></div></section>
+      <section id="collection">
+        <div class="wrap">
+          <div class="kicker reveal">The collection</div>
+          <h2 class="reveal">Three expressions, one midnight.</h2>
+          <p class="lede reveal">
+            Each concentration is built on the same accord, tuned for a
+            different hour of the night.
+          </p>
+          <div class="grid" id="cards"></div>
+        </div>
+      </section>
 
-<section class="alt-bg" id="craft"><div class="wrap">
-<div class="kicker reveal">Craft</div><h2 class="reveal">Slow by design.</h2>
-<div class="steps reveal">
-<div><section style="padding:0"><h3>Harvest</h3><p>Haitian vetiver roots lifted at eighteen months, dried in shade for three weeks.</p></section></div>
-<div><section style="padding:0"><h3>Maceration</h3><p>Ninety days in copper vessels, then cold-filtered at minus four degrees.</p></section></div>
-<div><section style="padding:0"><h3>Sealing</h3><p>Hand-blown obsidian-tint glass, numbered and wax-sealed in the atelier.</p></section></div>
-</div></div></section>
+      <section class="alt-bg" id="craft">
+        <div class="wrap">
+          <div class="kicker reveal">Craft</div>
+          <h2 class="reveal">Slow by design.</h2>
+          <div class="steps reveal">
+            <div>
+              <section style="padding: 0">
+                <h3>Harvest</h3>
+                <p>
+                  Haitian vetiver roots lifted at eighteen months, dried in
+                  shade for three weeks.
+                </p>
+              </section>
+            </div>
+            <div>
+              <section style="padding: 0">
+                <h3>Maceration</h3>
+                <p>
+                  Ninety days in copper vessels, then cold-filtered at minus
+                  four degrees.
+                </p>
+              </section>
+            </div>
+            <div>
+              <section style="padding: 0">
+                <h3>Sealing</h3>
+                <p>
+                  Hand-blown obsidian-tint glass, numbered and wax-sealed in the
+                  atelier.
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section id="reserve"><div class="wrap">
-<div class="kicker reveal">Reservation</div><h2 class="reveal">Secure your numbered flacon.</h2>
-<p class="lede reveal">No payment today. We will email you a private link when the window opens.</p>
-<form id="f" novalidate class="reveal">
-<div class="row"><label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
-<label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label></div>
-<label>Concentration<select name="tier"><option value="eau">Eau de Parfum — $240</option><option value="extrait" selected>Extrait — $420</option><option value="reserve">Réserve Coffret — $980</option></select></label>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit" id="go">Request my place</button>
-<div id="msg" role="status" aria-live="polite"></div>
-</form></div></section>
-</main>
-<footer><div class="wrap"><span>© 2026 Maison Vael. A fictional house for demonstration.</span><span>Fragrance is a fiction; the engineering is real.</span></div></footer>
+      <section id="reserve">
+        <div class="wrap">
+          <div class="kicker reveal">Reservation</div>
+          <h2 class="reveal">Secure your numbered flacon.</h2>
+          <p class="lede reveal">
+            No payment today. We will email you a private link when the window
+            opens.
+          </p>
+          <form id="f" novalidate class="reveal">
+            <div class="row">
+              <label>
+                Name
+                <input
+                  name="name"
+                  autocomplete="name"
+                  required
+                  maxlength="80"
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  maxlength="120"
+                />
+              </label>
+            </div>
+            <label>
+              Concentration
+              <select name="tier">
+                <option value="eau">Eau de Parfum — $240</option>
+                <option value="extrait" selected>Extrait — $420</option>
+                <option value="reserve">Réserve Coffret — $980</option>
+              </select>
+            </label>
+            <input
+              class="hp"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <button class="btn" type="submit" id="go">Request my place</button>
+            <div id="msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Maison Vael. A fictional house for demonstration.</span>
+        <span>Fragrance is a fiction; the engineering is real.</span>
+      </div>
+    </footer>
 
-<script>
-(()=>{
-const $=s=>document.querySelector(s),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const tiers=[{n:"Eau de Parfum",g:"Ⅰ",p:240,t:"Bright, smoky, daily. Fifteen percent oil, eight hours of wear."},{n:"Extrait",g:"Ⅱ",p:420,t:"Dense and resinous. Thirty percent oil, a trail you will be asked about."},{n:"Réserve Coffret",g:"Ⅲ",p:980,t:"Extrait, travel flacon and a carved obsidian stand. Numbered."}];
-$("#cards").innerHTML=tiers.map((t,i)=>`<article class="card reveal" style="transition-delay:${i*90}ms"><div class="flask">${t.g}</div><h3>${t.n}</h3><p>${t.t}</p><div class="price">$${t.p}<small> USD</small></div></article>`).join("");
-try{const k="vael-theme",s=localStorage.getItem(k);if(s)document.documentElement.dataset.theme=s;$("#theme").onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark";try{localStorage.setItem(k,d.dataset.theme)}catch(e){}}}catch(e){$("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"}}
-const end=Date.UTC(2027,0,31,0,0,0),pad=n=>String(n).padStart(2,"0");
-const tick=()=>{let ms=Math.max(0,end-Date.now()),sec=Math.floor(ms/1e3);$("#d").textContent=pad(Math.floor(sec/86400));$("#h").textContent=pad(Math.floor(sec%86400/3600));$("#m").textContent=pad(Math.floor(sec%3600/60));$("#s").textContent=pad(sec%60)};tick();setInterval(tick,1000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-if(!reduce&&matchMedia("(hover:hover)").matches)document.querySelectorAll(".card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-4px)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
-const cv=$("#fx"),cx=cv.getContext("2d");let W,H,dpr,pts=[],raf,vis=true;
-const rgb=()=>getComputedStyle(document.documentElement).getPropertyValue("--gold").trim()||"#d7b25c";
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(90,W*H/14000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.4}))}
-let mx=-999,my=-999;addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-function draw(t){cx.clearRect(0,0,W,H);const g=rgb(),a=cx.createRadialGradient(W*.5+Math.sin(t/3000)*W*.15,H*.45,0,W*.5,H*.45,Math.max(W,H)*.6);a.addColorStop(0,g+"33");a.addColorStop(1,"transparent");cx.fillStyle=a;cx.fillRect(0,0,W,H);
-for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;const dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<14400){p.x+=dx/Math.sqrt(d+1)*.6;p.y+=dy/Math.sqrt(d+1)*.6}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle=g;cx.globalAlpha=.7;cx.fill()}
-cx.lineWidth=.6;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=dx*dx+dy*dy;if(d<9000){cx.globalAlpha=(1-d/9000)*.3;cx.strokeStyle=g;cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}cx.globalAlpha=1;
-if(!reduce&&vis)raf=requestAnimationFrame(draw)}
-size();raf=requestAnimationFrame(draw);addEventListener("resize",()=>{size();if(reduce)requestAnimationFrame(draw)});
-document.addEventListener("visibilitychange",()=>{vis=!document.hidden;if(vis&&!reduce)raf=requestAnimationFrame(draw)});
-const f=$("#f"),msg=$("#msg"),go=$("#go"),say=(t,c)=>{msg.textContent=t;msg.className=c||""};
-f.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));if(d.website)return;
-const nm=d.name.trim(),em=d.email.trim().toLowerCase(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
-f.name.setAttribute("aria-invalid",String(nm.length<2));f.email.setAttribute("aria-invalid",String(!ok));
-if(nm.length<2||!ok){say("Please enter your name and a valid email.","bad");return}
-go.disabled=true;say("Reserving…");const body={name:nm,email:em,tier:d.tier};let where="server";
-try{const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status)}
-catch(err){where="device";try{const k="vael-leads",a=JSON.parse(localStorage.getItem(k)||"[]");if(!a.some(x=>x.email===em))a.push({...body,at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a))}catch(e2){where="none"}}
-go.disabled=false;
-if(where==="none"){say("We could not save your request. Please try again.","bad");return}
-f.reset();say(where==="server"?"You’re on the list. Watch your inbox for a private link.":"Saved on this device. Run the included server to collect reservations centrally.","ok")});
-})();
-</script>
-</body>
+    <script>
+      (() => {
+        const $ = (s) => document.querySelector(s),
+          reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const tiers = [
+          {
+            n: "Eau de Parfum",
+            g: "Ⅰ",
+            p: 240,
+            t: "Bright, smoky, daily. Fifteen percent oil, eight hours of wear."
+          },
+          {
+            n: "Extrait",
+            g: "Ⅱ",
+            p: 420,
+            t: "Dense and resinous. Thirty percent oil, a trail you will be asked about."
+          },
+          {
+            n: "Réserve Coffret",
+            g: "Ⅲ",
+            p: 980,
+            t: "Extrait, travel flacon and a carved obsidian stand. Numbered."
+          }
+        ];
+        $("#cards").innerHTML = tiers
+          .map(
+            (t, i) =>
+              `<article class="card reveal" style="transition-delay:${i * 90}ms"><div class="flask">${t.g}</div><h3>${t.n}</h3><p>${t.t}</p><div class="price">$${t.p}<small> USD</small></div></article>`
+          )
+          .join("");
+        try {
+          const k = "vael-theme",
+            s = localStorage.getItem(k);
+          if (s) document.documentElement.dataset.theme = s;
+          $("#theme").onclick = () => {
+            const d = document.documentElement,
+              dark = d.dataset.theme
+                ? d.dataset.theme === "dark"
+                : matchMedia("(prefers-color-scheme: dark)").matches;
+            d.dataset.theme = dark ? "light" : "dark";
+            try {
+              localStorage.setItem(k, d.dataset.theme);
+            } catch (e) {}
+          };
+        } catch (e) {
+          $("#theme").onclick = () => {
+            const d = document.documentElement;
+            d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+          };
+        }
+        const end = Date.UTC(2027, 0, 31, 0, 0, 0),
+          pad = (n) => String(n).padStart(2, "0");
+        const tick = () => {
+          let ms = Math.max(0, end - Date.now()),
+            sec = Math.floor(ms / 1e3);
+          $("#d").textContent = pad(Math.floor(sec / 86400));
+          $("#h").textContent = pad(Math.floor((sec % 86400) / 3600));
+          $("#m").textContent = pad(Math.floor((sec % 3600) / 60));
+          $("#s").textContent = pad(sec % 60);
+        };
+        tick();
+        setInterval(tick, 1000);
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+        if (!reduce && matchMedia("(hover:hover)").matches)
+          document.querySelectorAll(".card").forEach((c) => {
+            c.addEventListener("pointermove", (e) => {
+              const r = c.getBoundingClientRect(),
+                x = (e.clientX - r.left) / r.width,
+                y = (e.clientY - r.top) / r.height;
+              c.style.setProperty("--mx", x * 100 + "%");
+              c.style.setProperty("--my", y * 100 + "%");
+              c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg) translateY(-4px)`;
+            });
+            c.addEventListener("pointerleave", () => (c.style.transform = ""));
+          });
+        const cv = $("#fx"),
+          cx = cv.getContext("2d");
+        let W,
+          H,
+          dpr,
+          pts = [],
+          raf,
+          vis = true;
+        const rgb = () =>
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--gold")
+            .trim() || "#d7b25c";
+        function size() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          W = cv.clientWidth;
+          H = cv.clientHeight;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = Math.round(Math.min(90, (W * H) / 14000));
+          pts = Array.from({ length: n }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            r: Math.random() * 1.6 + 0.4
+          }));
+        }
+        let mx = -999,
+          my = -999;
+        addEventListener("pointermove", (e) => {
+          const r = cv.getBoundingClientRect();
+          mx = e.clientX - r.left;
+          my = e.clientY - r.top;
+        });
+        function draw(t) {
+          cx.clearRect(0, 0, W, H);
+          const g = rgb(),
+            a = cx.createRadialGradient(
+              W * 0.5 + Math.sin(t / 3000) * W * 0.15,
+              H * 0.45,
+              0,
+              W * 0.5,
+              H * 0.45,
+              Math.max(W, H) * 0.6
+            );
+          a.addColorStop(0, g + "33");
+          a.addColorStop(1, "transparent");
+          cx.fillStyle = a;
+          cx.fillRect(0, 0, W, H);
+          for (const p of pts) {
+            if (!reduce) {
+              p.x += p.vx;
+              p.y += p.vy;
+              const dx = p.x - mx,
+                dy = p.y - my,
+                d = dx * dx + dy * dy;
+              if (d < 14400) {
+                p.x += (dx / Math.sqrt(d + 1)) * 0.6;
+                p.y += (dy / Math.sqrt(d + 1)) * 0.6;
+              }
+              if (p.x < 0 || p.x > W) p.vx *= -1;
+              if (p.y < 0 || p.y > H) p.vy *= -1;
+            }
+            cx.beginPath();
+            cx.arc(p.x, p.y, p.r, 0, 6.283);
+            cx.fillStyle = g;
+            cx.globalAlpha = 0.7;
+            cx.fill();
+          }
+          cx.lineWidth = 0.6;
+          for (let i = 0; i < pts.length; i++)
+            for (let j = i + 1; j < pts.length; j++) {
+              const dx = pts[i].x - pts[j].x,
+                dy = pts[i].y - pts[j].y,
+                d = dx * dx + dy * dy;
+              if (d < 9000) {
+                cx.globalAlpha = (1 - d / 9000) * 0.3;
+                cx.strokeStyle = g;
+                cx.beginPath();
+                cx.moveTo(pts[i].x, pts[i].y);
+                cx.lineTo(pts[j].x, pts[j].y);
+                cx.stroke();
+              }
+            }
+          cx.globalAlpha = 1;
+          if (!reduce && vis) raf = requestAnimationFrame(draw);
+        }
+        size();
+        raf = requestAnimationFrame(draw);
+        addEventListener("resize", () => {
+          size();
+          if (reduce) requestAnimationFrame(draw);
+        });
+        document.addEventListener("visibilitychange", () => {
+          vis = !document.hidden;
+          if (vis && !reduce) raf = requestAnimationFrame(draw);
+        });
+        const f = $("#f"),
+          msg = $("#msg"),
+          go = $("#go"),
+          say = (t, c) => {
+            msg.textContent = t;
+            msg.className = c || "";
+          };
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(f));
+          if (d.website) return;
+          const nm = d.name.trim(),
+            em = d.email.trim().toLowerCase(),
+            ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+          f.name.setAttribute("aria-invalid", String(nm.length < 2));
+          f.email.setAttribute("aria-invalid", String(!ok));
+          if (nm.length < 2 || !ok) {
+            say("Please enter your name and a valid email.", "bad");
+            return;
+          }
+          go.disabled = true;
+          say("Reserving…");
+          const body = { name: nm, email: em, tier: d.tier };
+          let where = "server";
+          try {
+            const r = await fetch("/api/leads", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body)
+            });
+            if (!r.ok) throw new Error(r.status);
+          } catch (err) {
+            where = "device";
+            try {
+              const k = "vael-leads",
+                a = JSON.parse(localStorage.getItem(k) || "[]");
+              if (!a.some((x) => x.email === em))
+                a.push({ ...body, at: new Date().toISOString() });
+              localStorage.setItem(k, JSON.stringify(a));
+            } catch (e2) {
+              where = "none";
+            }
+          }
+          go.disabled = false;
+          if (where === "none") {
+            say("We could not save your request. Please try again.", "bad");
+            return;
+          }
+          f.reset();
+          say(
+            where === "server"
+              ? "You’re on the list. Watch your inbox for a private link."
+              : "Saved on this device. Run the included server to collect reservations centrally.",
+            "ok"
+          );
+        });
+      })();
+    </script>
+  </body>
 </html>
